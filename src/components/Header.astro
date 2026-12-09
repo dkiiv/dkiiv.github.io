@@ -1,0 +1,16 @@
+---
+const path = Astro.url.pathname;
+
+function current(href: string): 'page' | undefined {
+  if (href === '/') return path === '/' ? 'page' : undefined;
+  return path === href || path.startsWith(href) ? 'page' : undefined;
+}
+---
+
+<header class="masthead">
+  <a class="site-title" href="/">dkiiv</a>
+  <nav aria-label="Site">
+    <a href="/tags/" aria-current={current('/tags/')}>Tags</a>
+    <a href="/about/" aria-current={current('/about/')}>About</a>
+  </nav>
+</header>

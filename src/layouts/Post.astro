@@ -1,0 +1,81 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import Base from './Base.astro';
+import { SITE } from '../lib/site';
+import { formatDate, getPosts, isoDate, neighbors, ogPath, postPath, tagPath } from '../lib/posts';
+
+interface Props {
+  post: CollectionEntry<'posts'>;
+}
+
+const { post } = Astro.props;
+const { newer, older } = neighbors(await getPosts(), post.id);
+const published = post.data.date;
+const cover = post.data.cover;
+const coverAlt = post.data.coverAlt || post.data.title;
+const site = Astro.site ?? new URL(SITE.url);
+---
+
+<Base
+  title={`${post.data.title} · ${SITE.name}`}
+  ogTitle={post.data.title}
+  description={post.data.description}
+  ogImage={ogPath(post.id)}
+  ogImageAlt={post.data.title}
+  type="article"
+  published={published}
+  tags={post.data.tags}
+  noindex={post.data.draft}
+>
+  <Fragment slot="head">
+    {newer && <link rel="next" href={new URL(postPath(newer.id), site).href} />}
+    {older && <link rel="prev" href={new URL(postPath(older.id), site).href} />}
+  </Fragment>
+
+  <article>
+    {post.data.draft && <p class="draft">Draft. Left out of the production build.</p>}
+    {
+      cover && (
+        <Image
+          src={cover}
+          alt={coverAlt}
+          class="cover"
+          layout="constrained"
+          width={Math.min(cover.width, 1400)}
+          loading="eager"
+        />
+      )
+    }
+    <header class="post-header">
+      <h1>{post.data.title}</h1>
+      <p class="byline">
+        <time datetime={isoDate(published)}>{formatDate(published)}</time>
+        {
+          post.data.tags.length > 0 && (
+            <>
+              {' · '}
+              {post.data.tags.map((tag, index) => (
+                <>
+                  {index > 0 && ' '}
+                  <a href={tagPath(tag)}>{tag}</a>
+                </>
+              ))}
+            </>
+          )
+        }
+      </p>
+    </header>
+    <div class="prose">
+      <slot />
+    </div>
+    {
+      (newer || older) && (
+        <nav class="pager" aria-label="More posts">
+          {newer && <a href={postPath(newer.id)}>Newer: {newer.data.title}</a>}
+          {older && <a href={postPath(older.id)}>Older: {older.data.title}</a>}
+        </nav>
+      )
+    }
+  </article>
+</Base>

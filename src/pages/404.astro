@@ -1,0 +1,11 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE } from '../lib/site';
+
+Astro.response.status = 404;
+---
+
+<Base title={`Not found · ${SITE.name}`} description="Not found." noindex={true}>
+  <h1>Not found</h1>
+  <p><a href="/">Home</a></p>
+</Base>

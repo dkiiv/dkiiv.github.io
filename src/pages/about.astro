@@ -1,0 +1,15 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE } from '../lib/site';
+---
+
+<Base title={`About · ${SITE.name}`} description={`${SITE.name}. ${SITE.bio}.`}>
+  <h1>About</h1>
+  <p>{SITE.name}. {SITE.bio}.</p>
+  <p>
+    Homelab (Proxmox, LXC, tailnet, game servers), local models (GPU serving, quantization, MoE, KV cache, tok/s on V100s), on-prem (Jenkins, Chef, Azure DevOps), and retro hardware.
+  </p>
+  <p>
+    <a href={SITE.x}>X</a>, <a href={SITE.github}>GitHub</a>.
+  </p>
+</Base>

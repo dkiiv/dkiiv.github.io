@@ -1,0 +1,25 @@
+---
+import { formatDate, isoDate, postPath, type Post } from '../lib/posts';
+
+interface Props {
+  posts: Post[];
+}
+
+const { posts } = Astro.props;
+---
+
+<ul class="post-list">
+  {
+    posts.map((post) => (
+      <li>
+        <time class="post-meta" datetime={isoDate(post.data.date)}>
+          {formatDate(post.data.date)}
+          {post.data.draft ? ' (draft)' : ''}
+        </time>
+        <a class="post-link" href={postPath(post.id)}>
+          {post.data.title}
+        </a>
+      </li>
+    ))
+  }
+</ul>
