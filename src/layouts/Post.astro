@@ -3,16 +3,7 @@ import { Image } from 'astro:assets';
 import type { CollectionEntry } from 'astro:content';
 import Base from './Base.astro';
 import { SITE } from '../lib/site';
-import {
-  formatDate,
-  getPosts,
-  isoDate,
-  neighbors,
-  ogPath,
-  postPath,
-  readingMinutes,
-  tagPath,
-} from '../lib/posts';
+import { formatDate, getPosts, isoDate, neighbors, ogPath, postPath, tagPath } from '../lib/posts';
 
 interface Props {
   post: CollectionEntry<'posts'>;
@@ -20,7 +11,6 @@ interface Props {
 
 const { post } = Astro.props;
 const { newer, older } = neighbors(await getPosts(), post.id);
-const minutes = readingMinutes(post.body);
 const published = post.data.date;
 const cover = post.data.cover;
 const coverAlt = post.data.coverAlt || post.data.title;
@@ -44,11 +34,7 @@ const site = Astro.site ?? new URL(SITE.url);
   </Fragment>
 
   <article>
-    {
-      post.data.draft && (
-        <p class="draft-banner">Draft. This page is left out of production builds.</p>
-      )
-    }
+    {post.data.draft && <p class="draft">Draft. Left out of the production build.</p>}
     {
       cover && (
         <Image
@@ -63,23 +49,18 @@ const site = Astro.site ?? new URL(SITE.url);
     }
     <header class="post-header">
       <h1>{post.data.title}</h1>
-      <p class="lede">{post.data.description}</p>
       <p class="byline">
         <time datetime={isoDate(published)}>{formatDate(published)}</time>
-        <span aria-hidden="true">·</span>
-        <span>{minutes} min</span>
         {
           post.data.tags.length > 0 && (
             <>
-              <span aria-hidden="true">·</span>
-              <span>
-                {post.data.tags.map((tag, index) => (
-                  <>
-                    {index > 0 && <span aria-hidden="true"> · </span>}
-                    <a href={tagPath(tag)}>{tag}</a>
-                  </>
-                ))}
-              </span>
+              {' · '}
+              {post.data.tags.map((tag, index) => (
+                <>
+                  {index > 0 && ' '}
+                  <a href={tagPath(tag)}>{tag}</a>
+                </>
+              ))}
             </>
           )
         }
@@ -90,19 +71,9 @@ const site = Astro.site ?? new URL(SITE.url);
     </div>
     {
       (newer || older) && (
-        <nav class="pager" aria-label="More notes">
-          {newer && (
-            <a class="pager-link" href={postPath(newer.id)}>
-              <span>Newer</span>
-              {newer.data.title}
-            </a>
-          )}
-          {older && (
-            <a class="pager-link next" href={postPath(older.id)}>
-              <span>Older</span>
-              {older.data.title}
-            </a>
-          )}
+        <nav class="pager" aria-label="More posts">
+          {newer && <a href={postPath(newer.id)}>Newer: {newer.data.title}</a>}
+          {older && <a href={postPath(older.id)}>Older: {older.data.title}</a>}
         </nav>
       )
     }

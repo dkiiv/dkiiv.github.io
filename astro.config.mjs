@@ -23,7 +23,7 @@ export default defineConfig({
   integrations: [mdx(), sitemap({ filter: includeInSitemap })],
   markdown: {
     shikiConfig: {
-      theme: 'github-dark-dimmed',
+      theme: 'github-light',
       wrap: false,
       langAlias: {
         conf: 'ini',

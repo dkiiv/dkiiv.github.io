@@ -79,4 +79,4 @@ src/styles/global.css  the whole theme
 .github/workflows/     GitHub Pages deploy
 ```
 
-Type is Source Serif 4 and IBM Plex Mono (SIL Open Font License). Open Graph images use IBM Plex Sans, vendored with its license in `src/assets/fonts/`.
+The pages use the browser’s font. Open Graph images use IBM Plex Sans, vendored with its license in `src/assets/fonts/`.

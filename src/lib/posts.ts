@@ -35,9 +35,9 @@ export function ogPath(id: string): string {
 }
 
 export function formatDate(date: Date): string {
-  return new Intl.DateTimeFormat('en-GB', {
-    day: '2-digit',
+  return new Intl.DateTimeFormat('en-US', {
     month: 'short',
+    day: 'numeric',
     year: 'numeric',
     timeZone: 'UTC',
   }).format(date);
@@ -45,15 +45,6 @@ export function formatDate(date: Date): string {
 
 export function isoDate(date: Date): string {
   return date.toISOString().slice(0, 10);
-}
-
-export function readingMinutes(body: string | undefined): number {
-  const text = (body ?? '')
-    .replace(/```[\s\S]*?```/g, ' ')
-    .replace(/!\[[^\]]*]\([^)]*\)/g, ' ')
-    .replace(/[#>*_~\-[\]()`]/g, ' ');
-  const words = text.split(/\s+/).filter(Boolean).length;
-  return Math.max(1, Math.round(words / 220));
 }
 
 export function groupTags(posts: Post[]): { slug: string; name: string; count: number }[] {

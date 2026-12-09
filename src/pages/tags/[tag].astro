@@ -17,8 +17,7 @@ const { name } = Astro.props;
 const posts = postsByTag(await getPosts(), tag ?? '');
 ---
 
-<Base title={`${name} · ${SITE.name}`} description={`Notes tagged ${name}.`}>
-  <p class="eyebrow">tag</p>
-  <h1 class="page-title">{name}</h1>
+<Base title={`${name} · ${SITE.name}`} description={`Posts tagged ${name}.`}>
+  <h1>{name}</h1>
   <PostList posts={posts} />
 </Base>

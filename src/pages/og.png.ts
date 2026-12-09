@@ -7,7 +7,7 @@ export const GET: APIRoute = async () => {
     title: SITE.name,
     description: SITE.bio,
     footerLeft: 'notes',
-    footerRight: 'homelab  ·  models  ·  platform  ·  retro',
+    footerRight: 'homelab, local models, on-prem, retro',
   });
 
   return new Response(new Uint8Array(png), {

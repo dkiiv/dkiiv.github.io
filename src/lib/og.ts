@@ -56,10 +56,10 @@ function shorten(text: string, max: number): string {
 
 function titleSize(title: string): number {
   const length = [...title].length;
-  if (length > 80) return 48;
-  if (length > 52) return 58;
-  if (length > 28) return 66;
-  return 76;
+  if (length > 80) return 36;
+  if (length > 48) return 42;
+  if (length > 24) return 48;
+  return 56;
 }
 
 export async function renderOg(input: OgInput): Promise<Buffer> {
@@ -70,23 +70,14 @@ export async function renderOg(input: OgInput): Promise<Buffer> {
   const footerRight = input.footerRight?.trim() ?? '';
 
   const body: Node[] = [
-    el(
-      {
-        fontSize: 26,
-        fontWeight: 500,
-        color: '#e0a45a',
-        letterSpacing: 0.4,
-      },
-      '/dkiiv',
-    ),
+    el({ fontSize: 22, fontWeight: 400, color: '#555' }, 'dkiiv'),
     el({ flexDirection: 'column', width: TEXT_WIDTH }, [
       el(
         {
           fontSize: titleSize(title),
           fontWeight: 500,
-          lineHeight: 1.12,
-          letterSpacing: -1.4,
-          color: '#ece8e1',
+          lineHeight: 1.15,
+          color: '#111',
           width: TEXT_WIDTH,
         },
         title,
@@ -95,11 +86,11 @@ export async function renderOg(input: OgInput): Promise<Buffer> {
         ? [
             el(
               {
-                marginTop: 26,
-                fontSize: 28,
+                marginTop: 20,
+                fontSize: 26,
                 fontWeight: 400,
                 lineHeight: 1.35,
-                color: '#b4aea4',
+                color: '#333',
                 width: TEXT_WIDTH,
               },
               description,
@@ -108,14 +99,14 @@ export async function renderOg(input: OgInput): Promise<Buffer> {
         : []),
     ]),
     el({ flexDirection: 'column', width: TEXT_WIDTH }, [
-      el({ width: TEXT_WIDTH, height: 1, backgroundColor: '#3a342c', marginBottom: 22 }),
+      el({ width: TEXT_WIDTH, height: 1, backgroundColor: '#e5e5e5', marginBottom: 18 }),
       el(
         {
           width: TEXT_WIDTH,
           justifyContent: 'space-between',
-          fontSize: 22,
+          fontSize: 20,
           fontWeight: 400,
-          color: '#8d877d',
+          color: '#666',
         },
         [el({}, footerLeft || ' '), el({}, footerRight || ' ')],
       ),
@@ -127,17 +118,16 @@ export async function renderOg(input: OgInput): Promise<Buffer> {
       width: WIDTH,
       height: HEIGHT,
       flexDirection: 'column',
-      backgroundColor: '#12110f',
+      backgroundColor: '#fff',
       fontFamily: 'IBM Plex Sans',
     },
     [
-      el({ width: WIDTH, height: 8, backgroundColor: '#e0a45a' }),
       el(
         {
           flexDirection: 'column',
           flexGrow: 1,
           justifyContent: 'space-between',
-          padding: '52px 72px 56px',
+          padding: '64px 72px',
         },
         body,
       ),

@@ -1,5 +1,5 @@
 ---
-import { formatDate, isoDate, postPath, tagPath, type Post } from '../lib/posts';
+import { formatDate, isoDate, postPath, type Post } from '../lib/posts';
 
 interface Props {
   posts: Post[];
@@ -8,31 +8,18 @@ interface Props {
 const { posts } = Astro.props;
 ---
 
-<ol class="post-list">
+<ul class="post-list">
   {
     posts.map((post) => (
-      <li class="post-item">
-        <time datetime={isoDate(post.data.date)}>{formatDate(post.data.date)}</time>
-        <div>
-          <h2 class="post-title">
-            <a href={postPath(post.id)}>
-              {post.data.title}
-              {post.data.draft && <span class="draft-mark">draft</span>}
-            </a>
-          </h2>
-          <p class="post-desc">{post.data.description}</p>
-          {post.data.tags.length > 0 && (
-            <p class="post-tags">
-              {post.data.tags.map((tag, index) => (
-                <>
-                  {index > 0 && <span aria-hidden="true"> · </span>}
-                  <a href={tagPath(tag)}>{tag}</a>
-                </>
-              ))}
-            </p>
-          )}
-        </div>
+      <li>
+        <time class="post-meta" datetime={isoDate(post.data.date)}>
+          {formatDate(post.data.date)}
+          {post.data.draft ? ' (draft)' : ''}
+        </time>
+        <a class="post-link" href={postPath(post.id)}>
+          {post.data.title}
+        </a>
       </li>
     ))
   }
-</ol>
+</ul>

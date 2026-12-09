@@ -5,9 +5,7 @@ import { SITE } from '../lib/site';
 Astro.response.status = 404;
 ---
 
-<Base title={`Not found · ${SITE.name}`} description="That path is not on this box." noindex={true}>
-  <p class="eyebrow">404</p>
-  <h1 class="page-title">Not found</h1>
-  <p class="lede">That path is not on this box.</p>
-  <p><a href="/">Back to notes</a></p>
+<Base title={`Not found · ${SITE.name}`} description="Not found." noindex={true}>
+  <h1>Not found</h1>
+  <p><a href="/">Home</a></p>
 </Base>
