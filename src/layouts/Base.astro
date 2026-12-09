@@ -1,0 +1,151 @@
+---
+import '@fontsource-variable/source-serif-4/wght.css';
+import '@fontsource-variable/source-serif-4/wght-italic.css';
+import '@fontsource/ibm-plex-mono/400.css';
+import '@fontsource/ibm-plex-mono/400-italic.css';
+import '@fontsource/ibm-plex-mono/500.css';
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { SITE } from '../lib/site';
+
+interface Props {
+  title: string;
+  description: string;
+  ogTitle?: string;
+  ogImage?: string;
+  ogImageAlt?: string;
+  type?: 'website' | 'article';
+  published?: Date;
+  tags?: string[];
+  noindex?: boolean;
+}
+
+const {
+  title,
+  description,
+  ogTitle = title,
+  ogImage = '/og.png',
+  ogImageAlt = ogTitle,
+  type = 'website',
+  published,
+  tags = [],
+  noindex = false,
+} = Astro.props;
+
+const site = Astro.site ?? new URL(SITE.url);
+const canonical = new URL(Astro.url.pathname, site).href;
+const imageUrl = new URL(ogImage, site).href;
+
+const jsonLd = published
+  ? JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'BlogPosting',
+      headline: ogTitle,
+      description,
+      datePublished: published.toISOString(),
+      author: {
+        '@type': 'Person',
+        name: SITE.author,
+        url: SITE.github,
+      },
+      mainEntityOfPage: canonical,
+      image: imageUrl,
+    }).replace(/</g, '\\u003c')
+  : undefined;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content={SITE.author} />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#12110f" />
+    {noindex && <meta name="robots" content="noindex" />}
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="alternate" type="application/rss+xml" title={SITE.name} href={new URL('/rss.xml', site).href} />
+    <link rel="me" href={SITE.x} />
+    <link rel="me" href={SITE.github} />
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:title" content={ogTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content={type} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={imageUrl} />
+    <meta property="og:image:alt" content={ogImageAlt} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content="en_US" />
+    {
+      published && (
+        <>
+          <meta property="article:published_time" content={published.toISOString()} />
+          <meta property="article:author" content={SITE.github} />
+          {tags.map((tag) => (
+            <meta property="article:tag" content={tag} />
+          ))}
+        </>
+      )
+    }
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content={SITE.twitter} />
+    <meta name="twitter:creator" content={SITE.twitter} />
+    <meta name="twitter:title" content={ogTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={imageUrl} />
+    <meta name="twitter:image:alt" content={ogImageAlt} />
+    {jsonLd && <script type="application/ld+json" set:html={jsonLd} />}
+    <slot name="head" />
+  </head>
+  <body>
+    <a class="skip" href="#content">Skip to content</a>
+    <Header />
+    <main id="content" class="wrap">
+      <slot />
+    </main>
+    <Footer />
+    <script>
+      function enhanceCodeBlocks(): void {
+        document.querySelectorAll<HTMLPreElement>('.prose pre').forEach((pre) => {
+          if (pre.parentElement?.classList.contains('code-block')) return;
+          const block = document.createElement('div');
+          block.className = 'code-block';
+          const language = pre.dataset.language;
+          if (language) block.dataset.language = language;
+          pre.before(block);
+          block.append(pre);
+
+          const button = document.createElement('button');
+          button.type = 'button';
+          button.className = 'copy-code';
+          button.textContent = 'copy';
+          button.setAttribute('aria-label', 'Copy code');
+          button.addEventListener('click', async () => {
+            const code = pre.querySelector('code')?.innerText ?? '';
+            try {
+              await navigator.clipboard.writeText(code);
+              button.textContent = 'copied';
+            } catch {
+              button.textContent = 'failed';
+            }
+            window.setTimeout(() => {
+              button.textContent = 'copy';
+            }, 1600);
+          });
+          block.append(button);
+        });
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', enhanceCodeBlocks);
+      } else {
+        enhanceCodeBlocks();
+      }
+    </script>
+  </body>
+</html>

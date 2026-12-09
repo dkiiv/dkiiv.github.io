@@ -1,0 +1,24 @@
+---
+import Base from '../../layouts/Base.astro';
+import PostList from '../../components/PostList.astro';
+import { getPosts, groupTags, postsByTag } from '../../lib/posts';
+import { SITE } from '../../lib/site';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return groupTags(posts).map((tag) => ({
+    params: { tag: tag.slug },
+    props: { name: tag.name },
+  }));
+}
+
+const { tag } = Astro.params;
+const { name } = Astro.props;
+const posts = postsByTag(await getPosts(), tag ?? '');
+---
+
+<Base title={`${name} · ${SITE.name}`} description={`Notes tagged ${name}.`}>
+  <p class="eyebrow">tag</p>
+  <h1 class="page-title">{name}</h1>
+  <PostList posts={posts} />
+</Base>

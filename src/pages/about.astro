@@ -1,0 +1,36 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE } from '../lib/site';
+---
+
+<Base title={`About · ${SITE.name}`} description={`${SITE.name}. ${SITE.bio}.`}>
+  <p class="eyebrow">about</p>
+  <h1 class="page-title">{SITE.name}</h1>
+  <p class="lede">{SITE.bio}.</p>
+  <div class="prose">
+    <p>I write notes here after something has actually been run. Config, commands, tables, and the occasional photo of the rack.</p>
+  </div>
+  <dl class="topics">
+    <div>
+      <dt>Homelab</dt>
+      <dd>Proxmox, LXC, tailnet, game servers.</dd>
+    </div>
+    <div>
+      <dt>Local models</dt>
+      <dd>GPU serving, quantization, mixture-of-experts, KV cache, and tok/s on V100s.</dd>
+    </div>
+    <div>
+      <dt>Platform</dt>
+      <dd>Jenkins, Chef, Azure DevOps, on-prem.</dd>
+    </div>
+    <div>
+      <dt>Retro</dt>
+      <dd>Old consoles, and Switch hacking.</dd>
+    </div>
+  </dl>
+  <div class="prose">
+    <p>
+      Elsewhere: <a href={SITE.x}>X</a> and <a href={SITE.github}>GitHub</a>.
+    </p>
+  </div>
+</Base>

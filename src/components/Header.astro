@@ -1,0 +1,23 @@
+---
+import { SITE } from '../lib/site';
+
+const path = Astro.url.pathname;
+
+function current(href: string): 'page' | undefined {
+  if (href === '/') return path === '/' ? 'page' : undefined;
+  return path === href || path.startsWith(href) ? 'page' : undefined;
+}
+---
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="wordmark" href="/" aria-label="dkiiv, home"><span>/</span>dkiiv</a>
+    <nav class="nav" aria-label="Site">
+      <a href="/" aria-current={current('/')}>Notes</a>
+      <a href="/tags/" aria-current={current('/tags/')}>Tags</a>
+      <a href="/about/" aria-current={current('/about/')}>About</a>
+      <a class="ext" href={SITE.x} rel="me noopener noreferrer" target="_blank">X</a>
+      <a class="ext" href={SITE.github} rel="me noopener noreferrer" target="_blank">GitHub</a>
+    </nav>
+  </div>
+</header>

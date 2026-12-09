@@ -1,0 +1,26 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getPosts, groupTags, tagPath } from '../../lib/posts';
+import { SITE } from '../../lib/site';
+
+const tags = groupTags(await getPosts());
+---
+
+<Base title={`Tags · ${SITE.name}`} description="Topics filed on this site.">
+  <p class="eyebrow">index</p>
+  <h1 class="page-title">Tags</h1>
+  {
+    tags.length === 0 ? (
+      <p class="empty">No tags yet.</p>
+    ) : (
+      <ul class="tag-index">
+        {tags.map((tag) => (
+          <li>
+            <a href={tagPath(tag.name)}>{tag.name}</a>
+            <span>{tag.count}</span>
+          </li>
+        ))}
+      </ul>
+    )
+  }
+</Base>
