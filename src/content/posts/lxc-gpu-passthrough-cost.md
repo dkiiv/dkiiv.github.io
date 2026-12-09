@@ -7,7 +7,7 @@ tags:
   - benchmarks
   - self-hosting
   - proxmox
-draft: true
+draft: false
 # cover: ./nvtop-tg128.png
 # coverAlt: "nvtop during the tg128 run."
 ---
