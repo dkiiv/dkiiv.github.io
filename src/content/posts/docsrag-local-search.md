@@ -6,7 +6,7 @@ tags:
   - llm
   - self-hosting
   - rag
-draft: true
+draft: false
 ---
 
 My AI agent kept answering questions about my own infrastructure from memory, and memory is where wrong answers come from. So I built a small search layer over my docs that runs entirely on local models: bge-m3 for embeddings, a mixture-of-experts chat model for answers, served to the agent over MCP. On the Hermes Agent docs it retrieves the right file at hit@10 0.95. On my private runbooks, hit@10 0.957. Answers cite the exact file and line ranges, and take about three seconds.
