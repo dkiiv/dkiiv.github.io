@@ -6,7 +6,7 @@ tags:
   - proxmox
   - self-hosting
   - storage
-draft: true
+draft: false
 ---
 
 On 2026-10-26 the server breaker tripped and nothing came back on its own. When power returned, five independent failures were stacked on top of each other. Each one alone would have kept services down. None of them were exotic: a firewall service that was never enabled, consumer SSDs lying about flushes, a save file caught mid-write, a device node that only appears on first use, and a SQLite database that failed its integrity check.
